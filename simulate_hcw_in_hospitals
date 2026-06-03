@@ -1,0 +1,18 @@
+simulate_hcw <- function(n_hospitals = 50, mean_hcw = 10, questions = 25, prop_antivenom = 0.5,
+  beta_0 = qlogis(0.50), beta_1 = log(1.5), sd_hospital = 0.5)           #change log() for OR
+  {library(tidyverse)
+  # hospitals
+  hosp <- tibble(hospital = 1:n_hospitals, antivenom = rbinom(n_hospitals, 1, prop_antivenom),
+    u_hosp = rnorm(n_hospitals, 0, sd_hospital),
+    n_hcw = rpois(n_hospitals, mean_hcw)
+  )
+  # HCWs
+  dat <- hosp %>% uncount(n_hcw) %>%
+    mutate(linpred = beta_0 + beta_1 * antivenom + u_hosp,
+      p = plogis(linpred),
+      correct_count = rbinom(n(), size = questions, prob = p),
+      incorrect_count = questions - correct_count)
+  dat
+}
+
+sim_data <- simulate_hcw(n_hospitals = 49, mean_hcw = 7, questions = 25) #check data
