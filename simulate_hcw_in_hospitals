@@ -1,5 +1,5 @@
 simulate_hcw <- function(n_hospitals = 50, mean_hcw = 10, questions = 25, prop_antivenom = 0.5,
-  beta_0 = qlogis(0.50), beta_1 = log(1.5), sd_hospital = 0.5)           #change log() for OR
+  beta_0 = qlogis(0.50), beta_1 = log(1.1), sd_hospital = 0.5)           #change log() for OR
   {library(tidyverse)
   # hospitals
   hosp <- tibble(hospital = 1:n_hospitals, antivenom = rbinom(n_hospitals, 1, prop_antivenom),
